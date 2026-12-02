@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eef5eb">
+  <meta name="description" content="東京の気候と植物の状態に合わせた水やり記録アプリ">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Green Days</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <p class="eyebrow">MY LITTLE PLANT JOURNAL</p>
+        <h1>Green Days <span>🌿</span></h1>
+        <p class="sub">植物との暮らしを、もう少し楽しく。</p>
+      </div>
+      <div class="sun">☀️</div>
+    </header>
+
+    <section class="weather card">
+      <div class="section-head">
+        <div><p class="eyebrow">TOKYO WEATHER</p><h2>今日の東京</h2></div>
+        <button id="refreshWeather" class="icon-button" aria-label="天気を更新">↻</button>
+      </div>
+      <div id="weatherContent" class="weather-content">
+        <div class="weather-temp">--°</div>
+        <div><strong id="weatherSummary">天気を取得しています…</strong><p id="weatherDetails" class="muted">東京の気象情報</p></div>
+      </div>
+      <p id="weatherNote" class="tiny muted">天気は水やり判断の参考情報です。実際の土の乾き具合を優先してください。</p>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><p class="eyebrow">YOUR PLANTS</p><h2>マイプランツ</h2></div><span id="plantCount" class="count">0 plants</span></div>
+      <div id="plantList" class="plant-list"></div>
+      <div id="emptyState" class="empty card">
+        <div class="empty-emoji">🪴</div><strong>植物を登録してみよう</strong>
+        <p class="muted">ガジュマルやサボテンを追加すると、ここにお世話メモが表示されるよ。</p>
+      </div>
+    </section>
+
+    <section class="card add-card">
+      <p class="eyebrow">ADD A NEW FRIEND</p><h2>植物を追加する</h2>
+      <form id="plantForm">
+        <label>植物の種類
+          <select id="plantKind">
+            <option>ガジュマル</option><option>丸いサボテン</option><option>棒状サボテン</option>
+          </select>
+        </label>
+        <label>鉢の素材
+          <select id="potType"><option>素焼き</option><option>陶器</option></select>
+        </label>
+        <label>置き場所
+          <select id="placeType"><option>日当たりの良い出窓</option><option>室内の明るい窓際</option><option>室内・日当たり控えめ</option><option>屋外・ベランダ</option></select>
+        </label>
+        <button class="primary" type="submit">＋ 植物を登録</button>
+      </form>
+    </section>
+
+    <footer><p>Green Days · まずは土を見て、植物の声を聞こう。</p><p class="tiny">水やり提案は目安です。土の状態・鉢の重さ・植物の様子を確認してね。</p></footer>
+  </main>
+  <dialog id="plantDialog">
+    <form method="dialog" class="dialog-inner">
+      <button class="close" aria-label="閉じる">×</button>
+      <div id="dialogBody"></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
